@@ -1,3 +1,51 @@
+<?php
+  require_once 'functions.php';
+  require_once 'functions.php'; // loading it twice is safe: require_once only loads it once
+
+  // Task 2: one array, each course is its own array with the same keys
+  $featuredCourses = [
+    [
+      "title" => "Full Stack Web Development",
+      "description" => "Build responsive websites with HTML, CSS and JavaScript, then add a server and a database.",
+      "image" => "images/web-dev.svg",
+      "alt" => "Browser window containing a code symbol, representing web development",
+      "category" => ["Topic" => "Web", "Level" => "Beginner", "Length" => "12 weeks"]
+    ],
+    [
+      "title" => "Databases and SQL",
+      "description" => "Design tables, write queries and learn how to keep data consistent and fast to search.",
+      "image" => "images/databases.svg",
+      "alt" => "Stack of database cylinders representing data storage",
+      "category" => ["Topic" => "Data", "Level" => "Intermediate", "Length" => "8 weeks"]
+    ],
+    [
+      "title" => "Algorithms and Data Structures",
+      "description" => "Understand lists, trees and graphs, and learn to compare solutions by how fast they run.",
+      "image" => "images/algorithms.svg",
+      "alt" => "Tree diagram of connected circles representing algorithms and data structures",
+      "category" => ["Topic" => "Computer Science", "Level" => "Intermediate", "Length" => "10 weeks"]
+    ],
+    [
+      "title" => "HTML and CSS Basics",
+      "description" => "Learn page structure, styling, Flexbox, Grid and responsive layouts from scratch.",
+      "image" => "images/hero.svg",
+      "alt" => "Illustration of a laptop showing a lesson page on a desk",
+      "category" => ["Topic" => "Web", "Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title" => "Study Skills for University",
+      "description" => "Plan your time, take better notes and prepare for exams without last-minute stress.",
+      "image" => "images/student.svg",
+      "alt" => "Illustration of a student wearing a graduation cap",
+      "category" => ["Topic" => "Skills", "Level" => "Beginner", "Length" => "1 week"]
+    ]
+  ];
+
+  // Tasks 3 and 4: results come from the reusable functions
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,6 +74,7 @@
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#courses">Courses</a></li>
+        <li><a href="#beginner">Beginner</a></li>
         <li><a href="#materials">Study Materials</a></li>
         <li><a href="#media">Watch &amp; Listen</a></li>
         <li><a href="#announcements">Announcements</a></li>
@@ -52,54 +101,65 @@
         </figure>
       </section>
 
-      <!-- COURSES (Grid cards) -->
+      <!-- COURSES (Grid cards, printed with foreach) -->
       <section id="courses" class="content-section">
         <h2>Popular courses</h2>
         <p>Pick a course to see its modules, readings and exercises.</p>
 
         <div class="card-grid">
-          <article class="card">
-            <img src="images/web-dev.svg" alt="Browser window containing a code symbol, representing web development">
-            <div class="card-body">
-              <h3>Full Stack Web Development</h3>
-              <p>Build responsive websites with HTML, CSS and JavaScript, then add a server and a database.</p>
-              <ul>
-                <li>12 weekly modules</li>
-                <li>Hands-on workshops</li>
-                <li>Level: Beginner</li>
-              </ul>
-              <a href="#materials">View modules</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="images/databases.svg" alt="Stack of database cylinders representing data storage">
-            <div class="card-body">
-              <h3>Databases and SQL</h3>
-              <p>Design tables, write queries and learn how to keep data consistent and fast to search.</p>
-              <ul>
-                <li>8 weekly modules</li>
-                <li>Practice query sets</li>
-                <li>Level: Intermediate</li>
-              </ul>
-              <a href="#materials">View modules</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="images/algorithms.svg" alt="Tree diagram of connected circles representing algorithms and data structures">
-            <div class="card-body">
-              <h3>Algorithms and Data Structures</h3>
-              <p>Understand lists, trees and graphs, and learn to compare solutions by how fast they run.</p>
-              <ul>
-                <li>10 weekly modules</li>
-                <li>Weekly problem sheets</li>
-                <li>Level: Intermediate</li>
-              </ul>
-              <a href="#materials">View modules</a>
-            </div>
-          </article>
+          <?php foreach ($featuredCourses as $course): ?>
+            <article class="card">
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <div class="card-body">
+                <span class="badge"><?= $course["category"]["Topic"] ?></span>
+                <h3><?= $course["title"] ?></h3>
+                <p><?= $course["description"] ?></p>
+                <ul>
+                  <li>Length: <?= formatDuration((int) $course["category"]["Length"]) ?></li>
+                  <li>Level: <?= $course["category"]["Level"] ?></li>
+                </ul>
+                <a href="#materials">View modules</a>
+              </div>
+            </article>
+          <?php endforeach; ?>
         </div>
+      </section>
+
+      <!-- BEGINNER COURSES (array_filter via getCoursesByLevel) -->
+      <section id="beginner" class="content-section">
+        <h2>Beginner courses</h2>
+        <p>New to this? Start with one of these.</p>
+
+        <div class="card-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+            <article class="card">
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <div class="card-body">
+                <span class="badge"><?= $course["category"]["Topic"] ?></span>
+                <h3><?= $course["title"] ?></h3>
+                <p><?= $course["description"] ?></p>
+                <ul>
+                  <li>Length: <?= formatDuration((int) $course["category"]["Length"]) ?></li>
+                  <li>Level: <?= $course["category"]["Level"] ?></li>
+                </ul>
+                <a href="#materials">View modules</a>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+
+      <!-- COURSE AT A GLANCE (array_map via getCourseSummaries) + TOTAL (array_reduce via getTotalWeeks) -->
+      <section id="glance" class="content-section">
+        <h2>Course at a glance</h2>
+        <article class="material">
+          <ul class="glance-list">
+            <?php foreach ($courseSummaries as $summary): ?>
+              <li><?= $summary ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <p class="total"><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
+        </article>
       </section>
 
       <!-- STUDY MATERIALS -->
